@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ТМС CargoTech: обучение</title>
+<meta name="description" content="Короткие ролики о том, как работать в ТМС CargoTech: общий обзор и каждый раздел отдельно.">
+<meta property="og:title" content="ТМС CargoTech: обучение">
+<meta property="og:description" content="Короткие ролики: общий обзор и каждый раздел отдельно.">
+<meta property="og:image" content="covers/overview.jpg">
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F4F5F7;color:#142A42;font-family:"Futura New",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.4}
+button{font:inherit;color:inherit}
+h1,h2,h3,p,ol{margin:0}
+.top{background:#fff;border-bottom:1px solid #E2E5EA}
+.top-in,.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.top-in{display:flex;align-items:center;gap:12px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.01em}
+.logo small{display:block;font-size:12px;font-weight:600;color:#FF6200;letter-spacing:.04em;margin-top:-3px}
+.bars{display:flex;align-items:stretch;gap:3px;height:16px;flex:none}
+.bars i{width:3px;background:#FF6200;opacity:.55}
+.bars i:nth-child(1){opacity:.3}.bars i:nth-child(2){opacity:.45}.bars i:nth-child(3){opacity:.6}.bars i:nth-child(4){opacity:.8}
+.bars b{width:16px;background:#FF6200}
+.top-tag{margin-left:auto;font-size:15px;color:#5B6878}
+.wrap{padding-top:36px;padding-bottom:64px}
+.lead h1{font-size:34px;line-height:1.15;font-weight:700}
+.lead p{margin-top:10px;font-size:18px;color:#5B6878}
+.hero{margin-top:28px;display:flex;background:#fff;border:1px solid #E2E5EA;border-radius:16px;overflow:hidden;padding:0;width:100%;text-align:left;cursor:pointer;transition:box-shadow .18s}
+.hero:hover,.hero:focus-visible{box-shadow:0 0 0 2px #FF6200,0 10px 24px rgba(20,42,66,.12);outline:0}
+.cov{position:relative;display:block;aspect-ratio:16/9;background:#EEF0F3;overflow:hidden}
+.cov img{display:block;width:100%;height:100%;object-fit:cover}
+.hero .cov{flex:0 0 56%}
+.hero-tx{flex:1;align-self:center;padding:24px 32px;min-width:0}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#FF6200}
+.eyebrow .bars{height:12px}.eyebrow .bars i{width:2px}.eyebrow .bars b{width:12px}
+.hero-tx h2{margin-top:10px;font-size:28px;line-height:1.15;font-weight:700}
+.hero-tx p{margin-top:8px;font-size:17px;color:#5B6878}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:48px;padding:0 20px;border-radius:10px;background:#FF6200;color:#fff;font-size:17px;font-weight:600}
+.go svg,.dur svg{width:14px;height:14px;flex:none}
+.sec{margin-top:44px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec h2{font-size:24px;font-weight:700}
+.sec span{font-size:15px;color:#5B6878}
+.grid{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
+.card{display:flex;flex-direction:column;gap:10px;padding:0;border:0;background:none;text-align:left;cursor:pointer;min-width:0}
+.card .cov{border-radius:12px;box-shadow:0 0 0 1px rgba(20,42,66,.09);transition:box-shadow .18s}
+.card:hover .cov,.card:focus-visible .cov{box-shadow:0 0 0 2px #FF6200,0 10px 24px rgba(20,42,66,.14)}
+.card:focus-visible{outline:0}
+.dur{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 9px;border-radius:14px;background:#fff;color:#142A42;font-size:14px;font-weight:600;box-shadow:0 2px 8px rgba(20,42,66,.18);font-variant-numeric:tabular-nums}
+.card:hover .dur{background:#FF6200;color:#fff}
+.card h3{font-size:19px;line-height:1.2;font-weight:700}
+.card h3 em{font-style:normal;color:#5B6878;font-weight:500;margin-right:6px}
+.card p{font-size:15px;color:#5B6878;margin-top:3px}
+
+.ov{position:fixed;inset:0;z-index:50;background:rgba(20,42,66,.4);display:none;overflow:auto;padding:24px 16px;-webkit-overflow-scrolling:touch}
+.ov.on{display:flex}
+.dlg{margin:auto;width:min(900px,100%);background:#fff;border-radius:20px;box-shadow:0 24px 64px rgba(10,20,35,.22);overflow:hidden}
+.dlg-h{display:flex;align-items:flex-start;gap:12px;padding:20px 20px 14px 24px}
+.dlg-h h2{flex:1;font-size:24px;line-height:1.2;font-weight:700;padding-top:4px}
+.x{width:44px;height:44px;flex:none;border:0;border-radius:10px;background:#F4F5F7;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.x svg{width:18px;height:18px}
+.stage{margin:0 20px;border-radius:14px;overflow:hidden;background:#EEF0F3;aspect-ratio:16/9}
+.stage video{display:block;width:100%;height:100%;background:#EEF0F3}
+.now{margin:16px 20px 0;padding:20px 22px;background:#FFF6F0;border:1px solid #FFDCC6;border-radius:14px}
+.now h3{margin-top:8px;font-size:21px;line-height:1.2;font-weight:700}
+.now p{margin-top:6px;font-size:16px;max-width:70ch}
+.steps{list-style:none;padding:0;margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 22px}
+.steps li{display:flex;align-items:center;gap:9px;font-size:16px}
+.steps b{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid #FFDCC6;background:#fff;color:#FF6200;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.dlg-f{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:10px;border:2px solid #E2E5EA;background:#fff;font-size:16px;font-weight:600;cursor:pointer;min-width:0;text-align:left}
+.btn.pri{background:#FF6200;border-color:#FF6200;color:#fff;margin-left:auto}
+.btn svg{width:16px;height:16px;flex:none}
+.btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{flex-direction:column}.hero .cov{flex:none;width:100%}
+  .hero-tx{align-self:stretch;padding:18px 20px 22px}
+}
+@media (max-width:600px){
+  .top-in,.wrap{padding-left:16px;padding-right:16px}
+  .wrap{padding-top:24px}
+  .lead h1{font-size:27px}.lead p{font-size:17px}
+  .hero-tx h2{font-size:23px}
+  .go{width:100%;justify-content:center}
+  .grid{grid-template-columns:1fr;gap:22px}
+  .sec{margin-top:36px}
+  .ov{padding:0}
+  .dlg{border-radius:0;min-height:100%;margin:0}
+  .dlg-h{padding:14px 12px 12px 16px}.dlg-h h2{font-size:21px}
+  .stage{margin:0;border-radius:0}
+  .now{margin:14px 12px 0;padding:16px}
+  .steps{flex-direction:column;gap:10px}
+  .dlg-f{padding:14px 12px 20px;flex-direction:column-reverse;align-items:stretch}
+  .btn{justify-content:center}.btn.pri{margin-left:0}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="logo"><span class="bars"><i></i><i></i><i></i><i></i><b></b></span><div>CargoTech<small>TMS</small></div></div>
+  <div class="top-tag">Обучение</div>
+</div></header>
+
+<main class="wrap">
+  <div class="lead">
+    <h1>Как работать в ТМС CargoTech</h1>
+    <p id="leadp"></p>
+  </div>
+  <div id="hero"></div>
+  <div class="sec"><h2>Ролики по разделам</h2><span>Смотрите по порядку или сразу нужный раздел</span></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <div class="dlg">
+    <div class="dlg-h"><h2 id="dt"></h2><button class="x" id="x" aria-label="Закрыть"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
+    <div class="stage"><video id="vid" controls playsinline preload="none"></video></div>
+    <div class="now">
+      <div class="eyebrow"><span class="bars"><i></i><i></i><i></i><b></b></span>Сделайте сейчас</div>
+      <h3 id="act"></h3>
+      <p id="gain"></p>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="dlg-f">
+      <button class="btn" id="all"><span>Все ролики</span></button>
+      <button class="btn pri" id="next"><span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script>
+const V = /*DATA*/[];
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+const PLAY = '<svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.5v11l9-5.5z"/></svg>';
+const total = Math.round(V.reduce((a, v) => a + v.durationSec, 0) / 60);
+$('leadp').textContent = 'Каждый ролик — одна-две минуты. Посмотрели — и уже понятно, как работает раздел и с чего начать.';
+
+const o = V[0];
+$('hero').innerHTML = `<button class="hero" data-k="${o.key}">
+  <span class="cov"><img src="covers/${o.key}.jpg" alt="" width="960" height="540"></span>
+  <span class="hero-tx"><span class="eyebrow"><span class="bars"><i></i><i></i><i></i><b></b></span>Начните отсюда</span>
+  <h2>${esc(o.title)}</h2><p>${esc(o.short)}. Обзор всей системы за ${Math.round(o.durationSec / 60)} минуты.</p>
+  <span class="go">${PLAY}Смотреть · ${mmss(o.durationSec)}</span></span></button>`;
+
+$('grid').innerHTML = V.slice(1).map((v, i) => `<button class="card" data-k="${v.key}">
+  <span class="cov"><img src="covers/${v.key}.jpg" alt="" loading="lazy" width="960" height="540"><span class="dur">${PLAY}${mmss(v.durationSec)}</span></span>
+  <span><h3><em>${i + 1}.</em>${esc(v.title)}</h3><p>${esc(v.short)}</p></span></button>`).join('');
+
+const vid = $('vid'), ov = $('ov');
+let cur = -1;
+function open(k, push) {
+  const i = V.findIndex(v => v.key === k);
+  if (i < 0) return close(false);
+  cur = i; const v = V[i];
+  $('dt').textContent = v.title;
+  $('act').textContent = v.act;
+  $('gain').textContent = v.gain;
+  $('steps').innerHTML = v.steps.map((s, n) => `<li><b>${n + 1}</b>${esc(s)}</li>`).join('');
+  const nx = V[i + 1];
+  $('next').style.display = nx ? '' : 'none';
+  if (nx) $('next').firstElementChild.textContent = 'Дальше: ' + nx.title;
+  vid.poster = `covers/${v.key}.jpg`;
+  vid.src = `video/${v.key}.mp4`;
+  ov.classList.add('on'); ov.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  if (push) { history.pushState(null, '', '#' + k); vid.play().catch(() => {}); }
+}
+function close(push) {
+  if (cur < 0) return;
+  cur = -1; vid.pause(); vid.removeAttribute('src'); vid.load();
+  ov.classList.remove('on'); document.body.style.overflow = '';
+  if (push) history.pushState(null, '', location.pathname + location.search);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-k]');
+  if (b) return open(b.dataset.k, true);
+  if (e.target === ov) close(true);
+});
+$('x').onclick = $('all').onclick = () => close(true);
+$('next').onclick = () => open(V[cur + 1].key, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(true); });
+const fromHash = () => { const k = location.hash.slice(1); k ? open(k, false) : close(false); };
+window.addEventListener('popstate', fromHash);
+fromHash();
+</script>
+</body>
+</html>
