@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Скрипт звонка ТМС</title>
+<meta name="claude:search" content="Шпаргалка продающего звонка перевозчику на одном экране: приветствие с вопросом для трёх случаев, шесть тем с вопросом, историей, скрином раздела и ссылкой, что сказать про поддержку и как договориться, ответы на возражения. Всё видно сразу, без переходов. Похоже на скрипт продаж для колл-центра.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F5F7,#0f1622);--card:light-dark(#fff,#18212f);--line:light-dark(#DFE6EE,#2a3546);--ink:light-dark(#142A42,#e9edf2);--mut:light-dark(#5f666b,#a3abb5);--or:#FF6200;--orl:light-dark(#FFF1E8,#3a2414);--plate:light-dark(#EEF0F3,#222c3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Jost,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1320px;margin:0 auto;padding:16px max(16px,3vw) 40px;display:grid;gap:14px}
+header{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+h1{font-size:30px;line-height:1.05;margin:0;font-weight:600}
+header p{margin:0;color:var(--mut)}
+section{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+h2{font-size:19px;margin:0 0 10px;font-weight:600;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+h2 i{font-style:normal;flex:none;width:28px;height:28px;border-radius:4px;background:var(--or);color:#fff;display:grid;place-items:center;font-size:15px}
+h2 small{font-size:14px;font-weight:400;color:var(--mut)}
+h3{font-size:15px;margin:0 0 4px;color:var(--or);font-weight:600}
+p{margin:0}
+.say{background:var(--orl);border-radius:4px;padding:8px 12px;font-weight:500}
+.ph{border:1px dashed var(--or);border-radius:4px;padding:0 4px;white-space:nowrap}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.common{margin-bottom:10px}
+table{width:100%;border-collapse:collapse}
+th{text-align:start;font-size:14px;font-weight:500;color:var(--mut);padding:0 12px 6px 0}
+td{vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid var(--line)}
+td:first-child{width:25%}
+td:last-child{width:24%;padding-right:0}
+td b{display:block;color:var(--or);font-size:15px;margin-bottom:2px}
+.note{font-size:15px;color:var(--mut);margin-top:6px}
+ul{margin:0;padding-left:18px}
+li+li{margin-top:6px}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) minmax(0,2fr);column-gap:14px}
+dt,dd{margin:0;padding:7px 0;border-top:1px solid var(--line)}
+dt{font-weight:600}
+.rec p{font-size:15px}
+.rec span{display:inline-block;background:var(--plate);border-radius:4px;padding:0 6px;margin:2px 2px 2px 0}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+article{border:1px solid var(--line);border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:8px}
+article h3{margin:0}
+.q{background:var(--orl);border-radius:4px;padding:6px 10px;font-weight:500}
+.shot{padding:0;border:1px solid var(--line);border-radius:4px;background:none;cursor:zoom-in;margin-top:auto}
+.shot img{display:block;width:100%;height:auto;border-radius:4px}
+.lnk{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;font-size:14px;color:var(--mut)}
+.lnk span{overflow-wrap:anywhere}
+.lnk button{min-height:36px;padding:0 12px;border:1px solid var(--or);color:var(--or);background:var(--card);border-radius:4px;font:500 14px Jost,sans-serif;cursor:pointer}
+dialog{border:0;padding:0;max-width:min(1400px,96vw);background:none}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+dialog img{display:block;max-width:100%;max-height:90vh;border-radius:4px}
+@media(max-width:1100px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.topics{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){dl{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
+@media(max-width:900px){.g3,.g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+ thead{display:none}tr{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--line)}td{border:0;padding:0;width:auto!important}
+ dl{grid-template-columns:minmax(0,1fr)}dd{border-top:0;padding-top:0}
+}
+@media print{body{background:#fff;font-size:12px}.wrap{padding:0;gap:8px}section{padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Скрипт звонка: ТМС</h1>
+  <p>Цель — чтобы захотел зайти сам. Идём сверху вниз, кнопки и меню не объясняем.</p>
+</header>
+
+<section>
+  <h2><i>1</i>Поздоровайтесь и спросите <small>под того, кому звоним</small></h2>
+  <div class="g3">
+    <div><h3>Только что зарегистрировался</h3><p>«Здравствуйте, <span class="ph">имя</span>! Это Екатерина, CargoTech. Вижу, вы только что у нас зарегистрировались. Подскажите, вы пришли за новыми грузами или хотите навести порядок в управлении своими машинами? Какие задачи по автопарку сейчас для вас актуальны? Хочу сразу помочь вам с тем, что действительно нужно.»</p></div>
+    <div><h3>Давно, в ТМС не заходил</h3><p>«Здравствуйте, <span class="ph">имя</span>! Это Екатерина, CargoTech. Вы раньше регистрировались у нас для поиска грузов. С тех пор мы запустили бесплатную программу для управления автопарком. Подскажите, как вы сейчас ведёте учёт по своим машинам? Где считаете расходы, прибыль, контролируете оплаты?»</p></div>
+    <div><h3>Заходил в ТМС и пропал</h3><p>«Здравствуйте, <span class="ph">имя</span>! Это Екатерина, CargoTech. Вижу, вы заводили в ТМС <span class="ph">машины / рейс</span>. Звоню рассказать, что программа умеет дальше. Подскажите, что для вас сейчас главное по машинам: оплаты, зарплата водителям, топливо?»</p></div>
+  </div>
+  <p class="note">Слушаем ответ и берём тему из шага 2, которая ему ближе.</p>
+</section>
+
+<section>
+  <h2><i>2</i>Тема под его ответ <small>спросите → расскажите → отправьте скрин и ссылку в MAX или Telegram</small></h2>
+  <div class="topics">
+    <article>
+      <h3>Оплаты · если не знаете, с чего начать</h3>
+      <p class="q">«Можете сейчас быстро посмотреть, сколько денег вам должны заказчики?»</p>
+      <p>«Один перевозчик внёс в ТМС четыре рейса и увидел: три не оплачены, 77 % его денег лежали у клиентов. Через неделю ему оплатили все четыре. ТМС сама показывает, кто должен и кто просрочил.»</p>
+      <button class="shot" type="button"><img src="img/oplaty.jpg" alt="Раздел «Оплаты»: клиенты должны 1 444 530 ₽, просрочено 473 000 ₽, долг по каждому клиенту" loading="lazy"></button>
+      <p class="lnk"><span>cargo.tech/tms/payments</span><button type="button" data-u="https://cargo.tech/tms/payments">Копировать ссылку</button></p>
+    </article>
+    <article>
+      <h3>Водители</h3>
+      <p class="q">«Сколько времени у вас занимает расчёт зарплат водителей в конце месяца?»</p>
+      <p>«В ТМС зарплата считается сама — по рейсам, ставке и суточным. В конце месяца сразу видно, сколько каждому водителю осталось выдать.»</p>
+      <button class="shot" type="button"><img src="img/zarplata.jpg" alt="Раздел «Зарплата»: по каждому водителю заработано, выдано и сколько осталось" loading="lazy"></button>
+      <p class="lnk"><span>cargo.tech/tms/payroll</span><button type="button" data-u="https://cargo.tech/tms/payroll">Копировать ссылку</button></p>
+    </article>
+    <article>
+      <h3>Машины</h3>
+      <p class="q">«Как отслеживаете, когда каждая машина освободится для следующей загрузки?»</p>
+      <p>«В ТМС видно каждую машину: в рейсе, свободна или в ремонте — и когда и где освободится. Сразу понятно, под какую машину искать следующую загрузку.»</p>
+      <button class="shot" type="button"><img src="img/svobodna.jpg" alt="Раздел «Машины»: занятость каждой машины и когда она освободится" loading="lazy"></button>
+      <p class="lnk"><span>cargo.tech/tms/vehicles</span><button type="button" data-u="https://cargo.tech/tms/vehicles">Копировать ссылку</button></p>
+    </article>
+    <article>
+      <h3>Порожний пробег</h3>
+      <p class="q">«Считаете, сколько километров машины проезжают пустыми за месяц?»</p>
+      <p>«ТМС сама считает порожний пробег по каждой машине. На примере видно: у одной машины 10 %, у другой 25 %. Сразу понятно, какая катается пустой.»</p>
+      <button class="shot" type="button"><img src="img/mashina.jpg" alt="Отчёт «Машины»: выручка, затраты, сколько осталось и порожний пробег по каждой машине" loading="lazy"></button>
+      <p class="lnk"><span>cargo.tech/tms/reports/vehicles</span><button type="button" data-u="https://cargo.tech/tms/reports/vehicles">Копировать ссылку</button></p>
+    </article>
+    <article>
+      <h3>Заработок машины</h3>
+      <p class="q">«Знаете, сколько ваша машина заработала за прошлый месяц? После топлива и зарплаты?»</p>
+      <p>«Один перевозчик взял два рейса в один день, дорога почти одинаковая. А за километр один принёс в 2,5 раза больше! ТМС считает, сколько принёс каждый рейс и сколько осталось с каждой машины.»</p>
+      <button class="shot" type="button"><img src="img/mashina.jpg" alt="Отчёт «Машины»: сколько осталось после затрат по каждой машине" loading="lazy"></button>
+      <p class="lnk"><span>cargo.tech/tms/reports/vehicles</span><button type="button" data-u="https://cargo.tech/tms/reports/vehicles">Копировать ссылку</button></p>
+    </article>
+    <article>
+      <h3>Топливо</h3>
+      <p class="q">«Почём у вас выходит литр дизеля? Где дороже всего?»</p>
+      <p>«У одного перевозчика две заправки за пять дней: 79 рублей за литр и 91,50. Разница 12 рублей на литре — при трёх тысячах литров это 37 тысяч в месяц с одной машины. В ТМС сразу видно, где литр дороже.»</p>
+      <button class="shot" type="button"><img src="img/toplivo.jpg" alt="Раздел «Топливо»: заправки по машинам с ценой литра, дорогие отмечены" loading="lazy"></button>
+      <p class="lnk"><span>cargo.tech/tms/fuel/transactions</span><button type="button" data-u="https://cargo.tech/tms/fuel/transactions">Копировать ссылку</button></p>
+    </article>
+  </div>
+  <p class="note">Скрин — пример из демо-кабинета. Нажмите на картинку, чтобы открыть крупно, правой кнопкой — «Копировать изображение».</p>
+</section>
+
+<div class="g2">
+  <section>
+    <h2><i>3</i>Бесплатно, и мы рядом</h2>
+    <ul>
+      <li>«И всё это бесплатно. Программа уже есть в вашем кабинете CargoTech.»</li>
+      <li>«Ведёте рейсы в Excel? Пришлите файл в MAX или Telegram — мы сами всё занесём в вашу программу. Вечером зайдёте и увидите, кто вам должен. Вам ничего делать не нужно.»</li>
+      <li>«Есть поддержка и кнопка „Предложить улучшение“ — мы читаем всё.»</li>
+      <li>«Мы открываем чаты пользователей ТМС в MAX и Telegram, там вся команда, отвечаем быстро. Вам где удобнее?»</li>
+    </ul>
+  </section>
+  <section>
+    <h2><i>4</i>Договоритесь</h2>
+    <ul>
+      <li><b>Главное:</b> «Пришлите сегодня ваш Excel с рейсами — к вечеру всё будет в программе. Можно, мы загрузим его прямо в ваш кабинет?»</li>
+      <li>Файла нет — «Пришлю ссылку в <span class="ph">MAX / Telegram</span>. Вечером загляните — там ролик на три минуты.»</li>
+      <li>«Завтра наберу, расскажете, что увидели. Во сколько удобно?»</li>
+      <li>Не готов — «В четверг эфир для перевозчиков, разбираем на живых примерах. Позвать вас?»</li>
+    </ul>
+  </section>
+</div>
+
+<section>
+  <h2><i>!</i>Если говорит…</h2>
+  <dl>
+    <dt>«Неудобно, занят»</dt><dd>«Когда вам удобно перезвонить? Буквально пять минут.»</dd>
+    <dt>«Кто это?»</dt><dd>«CargoTech — площадка, где перевозчики находят загрузки. Вы у нас регистрировались.»</dd>
+    <dt>«Мне и в Excel нормально»</dt><dd>«Отлично, данные уже есть! Пришлите файл — мы сами всё занесём. Вечером увидите, кто вам должен, без формул.»</dd>
+    <dt>«Некогда»</dt><dd>«Как раз поэтому звоню: там всё считается само. Пришлю ссылку — ролик на три минуты вечером?»</dd>
+    <dt>«Сколько стоит?»</dt><dd>«Бесплатно. Совсем.»</dd>
+    <dt>«У меня одна-две машины»</dt><dd>«Тем важнее: каждый рейс на счету, и сразу видно, сколько он принёс.»</dd>
+    <dt>«У меня 1С / другая программа»</dt><dd>«Выгрузите рейсы в Excel и пришлите — мы сами всё занесём. А чего вам там не хватает?»</dd>
+    <dt>«Пришлите ссылку»</dt><dd>«Пришлю. В MAX или Telegram? И завтра наберу — расскажете, как вам.»</dd>
+    <dt>«Не интересно»</dt><dd>«Понимаю. Последний вопрос: сколько вам сейчас должны клиенты?» — и тема «Оплаты».</dd>
+    <dt>«Не разобрался»</dt><dd>«Что было непонятно?» — записать его словами. «Пришлите ваш Excel — мы сами всё занесём, вечером посмотрите.»</dd>
+  </dl>
+</section>
+
+<section class="rec">
+  <h2><i>5</i>Запишите в «Обзвоне»</h2>
+  <p>Итог: <span>Прислал файл → отдать на загрузку</span><span>Перезвонить + дата</span><span>Поговорили</span><span>Позвали на вебинар</span><span>Отказ + причина</span><span>Не дозвонились</span> · Кто звонил · Если узнали: сколько машин, где ведёт учёт, что болит, куда отправили ссылку.</p>
+</section>
+</div>
+<dialog id="big"><img id="bigimg" alt=""></dialog>
+<script>
+{
+const d=document.getElementById("big"),bi=document.getElementById("bigimg");
+document.addEventListener("click",e=>{
+  const s=e.target.closest(".shot");
+  if(s){const i=s.querySelector("img");bi.src=i.src;bi.alt=i.alt;d.showModal();return}
+  if(e.target.closest("dialog"))return d.close();
+  const b=e.target.closest("button[data-u]");
+  if(b){navigator.clipboard.writeText(b.dataset.u).then(()=>{b.textContent="Скопировано";setTimeout(()=>b.textContent="Копировать ссылку",1500)},()=>{b.textContent="Не вышло — выделите адрес"})}
+});
+}
+</script>
+</body>
+</html>
